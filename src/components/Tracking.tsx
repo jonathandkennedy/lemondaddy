@@ -5,7 +5,11 @@ import { useEffect } from "react";
 import { captureAttribution, push } from "@/lib/tracking";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
-const CALLRAIL_SWAP = process.env.NEXT_PUBLIC_CALLRAIL_SWAP_URL;
+// CallRail dynamic number insertion for go.lemondaddy.com. Override with NEXT_PUBLIC_CALLRAIL_SWAP_URL, or set it to "off"
+// if GTM loads swap.js instead (never both, or it loads twice).
+const CALLRAIL_SWAP_DEFAULT = "//cdn.calltrk.com/companies/833701379/1d8e3098b56820570f53/12/swap.js";
+const CALLRAIL_SWAP_ENV = process.env.NEXT_PUBLIC_CALLRAIL_SWAP_URL || CALLRAIL_SWAP_DEFAULT;
+const CALLRAIL_SWAP = CALLRAIL_SWAP_ENV === "off" ? "" : CALLRAIL_SWAP_ENV;
 
 export function TrackingHead() {
   return (

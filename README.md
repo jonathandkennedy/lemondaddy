@@ -42,7 +42,7 @@ GTM container (go.lemondaddy.com):
 - **Google Ads Conversion: "LD - Form Lead"** — trigger: Custom Event `generate_lead`. Value `{{DLV - value}}`, Transaction ID `{{DLV - lead_id}}`, *Include user-provided data* → new variable "User-Provided Data", type **Code** → `{{DLV - user_data}}`.
 - **Google Ads Conversion: "LD - Phone Click"** (secondary) — trigger: Custom Event `phone_click`.
 - **GA4 config + events** for all of the above (optional but recommended).
-- **CallRail swap.js** — Custom HTML tag, All Pages (or set `NEXT_PUBLIC_CALLRAIL_SWAP_URL` instead, not both).
+- **CallRail swap.js** — do NOT add it in GTM: the site already loads it on every page (`cdn.calltrk.com/companies/833701379/.../swap.js`, set in `src/components/Tracking.tsx`). To move it into GTM instead, set `NEXT_PUBLIC_CALLRAIL_SWAP_URL=off`.
 
 Primary call conversions come from **CallRail → Google Ads integration** (calls ≥ 90s), not from GTM.
 
