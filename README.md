@@ -37,7 +37,7 @@ dataLayer events pushed by the site:
 | `calculator_start` / `calculator_cta` | buyback calculator | |
 | `thank_you_view` | thank-you page | |
 
-GTM container (go.lemondaddy.com):
+GTM container `GTM-K2ZW74NN` (loaded on every page, head script + body noscript, set in `src/components/Tracking.tsx`):
 - **Conversion Linker** — All Pages.
 - **Google Ads Conversion: "LD - Form Lead"** — trigger: Custom Event `generate_lead`. Value `{{DLV - value}}`, Transaction ID `{{DLV - lead_id}}`, *Include user-provided data* → new variable "User-Provided Data", type **Code** → `{{DLV - user_data}}`.
 - **Google Ads Conversion: "LD - Phone Click"** (secondary) — trigger: Custom Event `phone_click`.

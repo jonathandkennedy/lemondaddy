@@ -4,7 +4,9 @@ import Script from "next/script";
 import { useEffect } from "react";
 import { captureAttribution, push } from "@/lib/tracking";
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+// GTM container for go.lemondaddy.com. Override with NEXT_PUBLIC_GTM_ID, or set it to "off" to disable.
+const GTM_ENV = process.env.NEXT_PUBLIC_GTM_ID || "GTM-K2ZW74NN";
+const GTM_ID = GTM_ENV === "off" ? "" : GTM_ENV;
 // CallRail dynamic number insertion for go.lemondaddy.com. Override with NEXT_PUBLIC_CALLRAIL_SWAP_URL, or set it to "off"
 // if GTM loads swap.js instead (never both, or it loads twice).
 const CALLRAIL_SWAP_DEFAULT = "//cdn.calltrk.com/companies/833701379/1d8e3098b56820570f53/12/swap.js";
